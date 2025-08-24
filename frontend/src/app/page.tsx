@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { BookOpen, Bot, ArrowRight, CheckCircle, Star, Users, Code, Lightbulb, Search, Brain, Network, Palette, Building, Camera, Server } from 'lucide-react'
+import { BookOpen, Bot, ArrowRight, CheckCircle, Star, Users, Code, Lightbulb, GraduationCap, Search, Brain, Network, Palette, Building, Camera, Server } from 'lucide-react'
 
 export default function Home() {
   return (
@@ -28,92 +28,11 @@ export default function Home() {
             
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
               <Link 
-                href="/chapter1"
+                href="/learning-path"
                 className="group inline-flex items-center px-8 py-4 bg-blue-600 text-white rounded-xl hover:bg-blue-700 transition-all duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-1"
               >
-                <Bot className="w-5 h-5 mr-2" />
-                开始第一章学习
-                <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
-              </Link>
-              
-              <Link 
-                href="/chapter2"
-                className="group inline-flex items-center px-8 py-4 bg-white text-gray-700 rounded-xl hover:bg-gray-50 transition-all duration-200 shadow-lg hover:shadow-xl border border-gray-200 transform hover:-translate-y-1"
-              >
-                <BookOpen className="w-5 h-5 mr-2" />
-                进入第二章
-                <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
-              </Link>
-              
-              <Link 
-                href="/chapter3"
-                className="group inline-flex items-center px-8 py-4 bg-gradient-to-r from-green-600 to-blue-600 text-white rounded-xl hover:from-green-700 hover:to-blue-700 transition-all duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-1"
-              >
-                <Code className="w-5 h-5 mr-2" />
-                进入第三章
-                <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
-              </Link>
-              
-              <Link 
-                href="/chapter4"
-                className="group inline-flex items-center px-8 py-4 bg-gradient-to-r from-orange-600 to-red-600 text-white rounded-xl hover:from-orange-700 hover:to-red-700 transition-all duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-1"
-              >
-                <Search className="w-5 h-5 mr-2" />
-                进入第四章
-                <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
-              </Link>
-              
-              <Link 
-                href="/chapter5"
-                className="group inline-flex items-center px-8 py-4 bg-gradient-to-r from-purple-600 to-indigo-600 text-white rounded-xl hover:from-purple-700 hover:to-indigo-700 transition-all duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-1"
-              >
-                <Brain className="w-5 h-5 mr-2" />
-                进入第五章
-                <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
-              </Link>
-              
-              <Link 
-                href="/chapter6"
-                className="group inline-flex items-center px-8 py-4 bg-gradient-to-r from-blue-600 to-cyan-600 text-white rounded-xl hover:from-blue-700 hover:to-cyan-700 transition-all duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-1"
-              >
-                <Network className="w-5 h-5 mr-2" />
-                进入第六章
-                <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
-              </Link>
-              
-              <Link 
-                href="/chapter7"
-                className="group inline-flex items-center px-8 py-4 bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-xl hover:from-purple-700 hover:to-pink-700 transition-all duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-1"
-              >
-                <Palette className="w-5 h-5 mr-2" />
-                进入第七章
-                <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
-              </Link>
-              
-              <Link 
-                href="/chapter8"
-                className="group inline-flex items-center px-8 py-4 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-xl hover:from-blue-700 hover:to-indigo-700 transition-all duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-1"
-              >
-                <Building className="w-5 h-5 mr-2" />
-                进入第八章
-                <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
-              </Link>
-              
-              <Link 
-                href="/chapter9"
-                className="group inline-flex items-center px-8 py-4 bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-xl hover:from-purple-700 hover:to-pink-700 transition-all duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-1"
-              >
-                <Camera className="w-5 h-5 mr-2" />
-                进入第九章
-                <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
-              </Link>
-              
-              <Link 
-                href="/chapter10"
-                className="group inline-flex items-center px-8 py-4 bg-gradient-to-r from-cyan-600 to-blue-600 text-white rounded-xl hover:from-cyan-700 hover:to-blue-700 transition-all duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-1"
-              >
-                <Server className="w-5 h-5 mr-2" />
-                进入第十章
+                <GraduationCap className="w-5 h-5 mr-2" />
+                立即开始学习
                 <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
               </Link>
             </div>
@@ -148,216 +67,91 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 学习章节 */}
-      <section className="py-16 bg-white">
+      {/* 学习路径概览 */}
+      <section className="py-16 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">学习章节</h2>
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">学习路径概览</h2>
             <p className="text-gray-600 max-w-2xl mx-auto">
-              循序渐进的学习路径，从基础概念到实战项目
+              5个阶段，10个章节，循序渐进的AI开发学习之旅
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-8">
-            {/* 第一章 */}
-            <Link href="/chapter1" className="group">
-              <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl p-6 hover:shadow-lg transition-all duration-200 transform hover:-translate-y-2 border border-blue-200">
-                <div className="flex items-center justify-between mb-4">
-                  <div className="w-10 h-10 bg-blue-500 rounded-xl flex items-center justify-center">
-                    <span className="text-white font-bold">1</span>
-                  </div>
+          <div className="grid grid-cols-1 md:grid-cols-5 gap-6">
+            {/* 第一阶段：基础篇 */}
+            <div className="bg-white rounded-xl p-6 border border-gray-200 hover:shadow-lg transition-shadow">
+              <div className="text-center">
+                <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center mx-auto mb-4">
                   <Bot className="w-6 h-6 text-blue-600" />
                 </div>
-                <h3 className="text-xl font-semibold text-gray-800 mb-2">AI应用开发基础</h3>
-                <p className="text-gray-600 text-sm mb-4">
-                  理解AI应用开发概念，搭建第一个AI聊天应用，体验LLM API调用
-                </p>
-                <div className="flex items-center text-blue-600 text-sm group-hover:translate-x-1 transition-transform">
-                  <span>开始学习</span>
-                  <ArrowRight className="w-4 h-4 ml-1" />
+                <h3 className="text-lg font-semibold text-gray-800 mb-2">第一阶段</h3>
+                <p className="text-sm text-gray-600 mb-4">AI基础概念篇</p>
+                <div className="space-y-2">
+                  <div className="text-xs text-gray-500">第1-2章</div>
+                  <div className="text-xs text-gray-500">1-2周</div>
                 </div>
               </div>
-            </Link>
+            </div>
 
-            {/* 第二章 */}
-            <Link href="/chapter2" className="group">
-              <div className="bg-gradient-to-br from-purple-50 to-purple-100 rounded-2xl p-6 hover:shadow-lg transition-all duration-200 transform hover:-translate-y-2 border border-purple-200">
-                <div className="flex items-center justify-between mb-4">
-                  <div className="w-10 h-10 bg-purple-500 rounded-xl flex items-center justify-center">
-                    <span className="text-white font-bold">2</span>
-                  </div>
-                  <BookOpen className="w-6 h-6 text-purple-600" />
+            {/* 第二阶段：核心技术篇 */}
+            <div className="bg-white rounded-xl p-6 border border-gray-200 hover:shadow-lg transition-shadow">
+              <div className="text-center">
+                <div className="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center mx-auto mb-4">
+                  <Code className="w-6 h-6 text-purple-600" />
                 </div>
-                <h3 className="text-xl font-semibold text-gray-800 mb-2">LLM基础概念</h3>
-                <p className="text-gray-600 text-sm mb-4">
-                  深入理解大语言模型，掌握多轮对话和概念解释功能
-                </p>
-                <div className="flex items-center text-purple-600 text-sm group-hover:translate-x-1 transition-transform">
-                  <span>开始学习</span>
-                  <ArrowRight className="w-4 h-4 ml-1" />
+                <h3 className="text-lg font-semibold text-gray-800 mb-2">第二阶段</h3>
+                <p className="text-sm text-gray-600 mb-4">核心技术栈篇</p>
+                <div className="space-y-2">
+                  <div className="text-xs text-gray-500">第3-6章</div>
+                  <div className="text-xs text-gray-500">2-3周</div>
                 </div>
               </div>
-            </Link>
+            </div>
 
-            {/* 第三章 */}
-            <Link href="/chapter3" className="group">
-              <div className="bg-gradient-to-br from-green-50 to-green-100 rounded-2xl p-6 hover:shadow-lg transition-all duration-200 transform hover:-translate-y-2 border border-green-200">
-                <div className="flex items-center justify-between mb-4">
-                  <div className="w-10 h-10 bg-green-500 rounded-xl flex items-center justify-center">
-                    <span className="text-white font-bold">3</span>
-                  </div>
-                  <Code className="w-6 h-6 text-green-600" />
+            {/* 第三阶段：前端集成篇 */}
+            <div className="bg-white rounded-xl p-6 border border-gray-200 hover:shadow-lg transition-shadow">
+              <div className="text-center">
+                <div className="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center mx-auto mb-4">
+                  <Palette className="w-6 h-6 text-green-600" />
                 </div>
-                <h3 className="text-xl font-semibold text-gray-800 mb-2">LangChain框架</h3>
-                <p className="text-gray-600 text-sm mb-4">
-                  学习LangChain架构，掌握Chain、Memory、Agent等核心组件
-                </p>
-                <div className="flex items-center text-green-600 text-sm group-hover:translate-x-1 transition-transform">
-                  <span>开始学习</span>
-                  <ArrowRight className="w-4 h-4 ml-1" />
+                <h3 className="text-lg font-semibold text-gray-800 mb-2">第三阶段</h3>
+                <p className="text-sm text-gray-600 mb-4">前端AI集成篇</p>
+                <div className="space-y-2">
+                  <div className="text-xs text-gray-500">第7-8章</div>
+                  <div className="text-xs text-gray-500">2-3周</div>
                 </div>
               </div>
-            </Link>
-            
-            {/* 第四章 */}
-            <Link href="/chapter4" className="group">
-              <div className="bg-gradient-to-br from-orange-50 to-orange-100 rounded-2xl p-6 hover:shadow-lg transition-all duration-200 transform hover:-translate-y-2 border border-orange-200">
-                <div className="flex items-center justify-between mb-4">
-                  <div className="w-10 h-10 bg-orange-500 rounded-xl flex items-center justify-center">
-                    <span className="text-white font-bold">4</span>
-                  </div>
-                  <Search className="w-6 h-6 text-orange-600" />
+            </div>
+
+            {/* 第四阶段：高级特性篇 */}
+            <div className="bg-white rounded-xl p-6 border border-gray-200 hover:shadow-lg transition-shadow">
+              <div className="text-center">
+                <div className="w-12 h-12 bg-orange-100 rounded-xl flex items-center justify-center mx-auto mb-4">
+                  <Camera className="w-6 h-6 text-orange-600" />
                 </div>
-                <h3 className="text-xl font-semibold text-gray-800 mb-2">RAG检索增强生成</h3>
-                <p className="text-gray-600 text-sm mb-4">
-                  构建智能检索系统，学习向量数据库和文档处理技术
-                </p>
-                <div className="flex items-center text-orange-600 text-sm group-hover:translate-x-1 transition-transform">
-                  <span>开始学习</span>
-                  <ArrowRight className="w-4 h-4 ml-1" />
+                <h3 className="text-lg font-semibold text-gray-800 mb-2">第四阶段</h3>
+                <p className="text-sm text-gray-600 mb-4">高级特性篇</p>
+                <div className="space-y-2">
+                  <div className="text-xs text-gray-500">第9-10章</div>
+                  <div className="text-xs text-gray-500">2-3周</div>
                 </div>
               </div>
-            </Link>
-            
-            {/* 第五章 */}
-            <Link href="/chapter5" className="group">
-              <div className="bg-gradient-to-br from-purple-50 to-indigo-100 rounded-2xl p-6 hover:shadow-lg transition-all duration-200 transform hover:-translate-y-2 border border-purple-200">
-                <div className="flex items-center justify-between mb-4">
-                  <div className="w-10 h-10 bg-purple-600 rounded-xl flex items-center justify-center">
-                    <span className="text-white font-bold">5</span>
-                  </div>
-                  <Brain className="w-6 h-6 text-purple-600" />
+            </div>
+
+            {/* 第五阶段：实战项目篇 */}
+            <div className="bg-white rounded-xl p-6 border border-gray-200 hover:shadow-lg transition-shadow">
+              <div className="text-center">
+                <div className="w-12 h-12 bg-red-100 rounded-xl flex items-center justify-center mx-auto mb-4">
+                  <Building className="w-6 h-6 text-red-600" />
                 </div>
-                <h3 className="text-xl font-semibold text-gray-800 mb-2">AI Agent智能体</h3>
-                <p className="text-gray-600 text-sm mb-4">
-                  构建具有自主决策和行动能力的智能代理系统
-                </p>
-                <div className="flex items-center text-purple-600 text-sm group-hover:translate-x-1 transition-transform">
-                  <span>开始学习</span>
-                  <ArrowRight className="w-4 h-4 ml-1" />
+                <h3 className="text-lg font-semibold text-gray-800 mb-2">第五阶段</h3>
+                <p className="text-sm text-gray-600 mb-4">综合实战项目篇</p>
+                <div className="space-y-2">
+                  <div className="text-xs text-gray-500">第11章</div>
+                  <div className="text-xs text-gray-500">3-4周</div>
                 </div>
               </div>
-            </Link>
-            
-            {/* 第六章 */}
-            <Link href="/chapter6" className="group">
-              <div className="bg-gradient-to-br from-blue-50 to-cyan-100 rounded-2xl p-6 hover:shadow-lg transition-all duration-200 transform hover:-translate-y-2 border border-blue-200">
-                <div className="flex items-center justify-between mb-4">
-                  <div className="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center">
-                    <span className="text-white font-bold">6</span>
-                  </div>
-                  <Network className="w-6 h-6 text-blue-600" />
-                </div>
-                <h3 className="text-xl font-semibold text-gray-800 mb-2">MCP协议</h3>
-                <p className="text-gray-600 text-sm mb-4">
-                  构建标准化的AI系统互操作协议和工具集成
-                </p>
-                <div className="flex items-center text-blue-600 text-sm group-hover:translate-x-1 transition-transform">
-                  <span>开始学习</span>
-                  <ArrowRight className="w-4 h-4 ml-1" />
-                </div>
-              </div>
-            </Link>
-            
-            {/* 第七章 */}
-            <Link href="/chapter7" className="group">
-              <div className="bg-gradient-to-br from-purple-50 to-pink-100 rounded-2xl p-6 hover:shadow-lg transition-all duration-200 transform hover:-translate-y-2 border border-purple-200">
-                <div className="flex items-center justify-between mb-4">
-                  <div className="w-10 h-10 bg-purple-600 rounded-xl flex items-center justify-center">
-                    <span className="text-white font-bold">7</span>
-                  </div>
-                  <Palette className="w-6 h-6 text-purple-600" />
-                </div>
-                <h3 className="text-xl font-semibold text-gray-800 mb-2">前端AI工具链</h3>
-                <p className="text-gray-600 text-sm mb-4">
-                  构建现代AI应用的前端技术基础和开发工具链
-                </p>
-                <div className="flex items-center text-purple-600 text-sm group-hover:translate-x-1 transition-transform">
-                  <span>开始学习</span>
-                  <ArrowRight className="w-4 h-4 ml-1" />
-                </div>
-              </div>
-            </Link>
-            
-            {/* 第八章 */}
-            <Link href="/chapter8" className="group">
-              <div className="bg-gradient-to-br from-blue-50 to-indigo-100 rounded-2xl p-6 hover:shadow-lg transition-all duration-200 transform hover:-translate-y-2 border border-blue-200">
-                <div className="flex items-center justify-between mb-4">
-                  <div className="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center">
-                    <span className="text-white font-bold">8</span>
-                  </div>
-                  <Building className="w-6 h-6 text-blue-600" />
-                </div>
-                <h3 className="text-xl font-semibold text-gray-800 mb-2">AI应用架构设计</h3>
-                <p className="text-gray-600 text-sm mb-4">
-                  构建生产级AI应用的技术架构和运维体系
-                </p>
-                <div className="flex items-center text-blue-600 text-sm group-hover:translate-x-1 transition-transform">
-                  <span>开始学习</span>
-                  <ArrowRight className="w-4 h-4 ml-1" />
-                </div>
-              </div>
-            </Link>
-            
-            {/* 第九章 */}
-            <Link href="/chapter9" className="group">
-              <div className="bg-gradient-to-br from-purple-50 to-pink-100 rounded-2xl p-6 hover:shadow-lg transition-all duration-200 transform hover:-translate-y-2 border border-purple-200">
-                <div className="flex items-center justify-between mb-4">
-                  <div className="w-10 h-10 bg-purple-600 rounded-xl flex items-center justify-center">
-                    <span className="text-white font-bold">9</span>
-                  </div>
-                  <Camera className="w-6 h-6 text-purple-600" />
-                </div>
-                <h3 className="text-xl font-semibold text-gray-800 mb-2">多模态AI应用</h3>
-                <p className="text-gray-600 text-sm mb-4">
-                  构建智能化的多媒体AI交互系统
-                </p>
-                <div className="flex items-center text-purple-600 text-sm group-hover:translate-x-1 transition-transform">
-                  <span>开始学习</span>
-                  <ArrowRight className="w-4 h-4 ml-1" />
-                </div>
-              </div>
-            </Link>
-            
-            {/* 第十章 */}
-            <Link href="/chapter10" className="group">
-              <div className="bg-gradient-to-br from-cyan-50 to-blue-100 rounded-2xl p-6 hover:shadow-lg transition-all duration-200 transform hover:-translate-y-2 border border-cyan-200">
-                <div className="flex items-center justify-between mb-4">
-                  <div className="w-10 h-10 bg-cyan-600 rounded-xl flex items-center justify-center">
-                    <span className="text-white font-bold">10</span>
-                  </div>
-                  <Server className="w-6 h-6 text-cyan-600" />
-                </div>
-                <h3 className="text-xl font-semibold text-gray-800 mb-2">AI应用部署运维</h3>
-                <p className="text-gray-600 text-sm mb-4">
-                  构建生产级AI应用的部署和运维体系
-                </p>
-                <div className="flex items-center text-cyan-600 text-sm group-hover:translate-x-1 transition-transform">
-                  <span>开始学习</span>
-                  <ArrowRight className="w-4 h-4 ml-1" />
-                </div>
-              </div>
-            </Link>
+            </div>
           </div>
         </div>
       </section>

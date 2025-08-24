@@ -2,6 +2,10 @@
 
 > 专为前端开发工程师设计的AI应用开发学习路径
 
+[![学习进度](https://img.shields.io/badge/学习进度-10个章节-blue)](./docs)
+[![技术栈](https://img.shields.io/badge/技术栈-React%2BPython%2BAI-green)](./PROJECT_STRUCTURE.md)
+[![许可证](https://img.shields.io/badge/license-MIT-blue)](./LICENSE)
+
 ## 🎯 学习目标
 
 作为一名有10年经验的前端开发工程师，本课程将帮助您：
@@ -10,39 +14,69 @@
 - 具备独立开发AI应用的能力
 - 理解AI在前端开发中的应用场景
 
-## 📚 课程大纲
+## 🚀 快速开始
+
+### 在线体验
+访问 [学习路径页面](./frontend/src/app/learning-path/page.tsx) 开始您的AI学习之旅。
+
+### 本地运行
+```bash
+# 克隆项目
+git clone https://github.com/your-username/ai-for-beginners.git
+cd ai-for-beginners
+
+# 安装依赖
+npm install
+cd frontend && npm install
+cd ../backend && pip install -r requirements.txt
+
+# 启动开发服务
+npm run dev
+```
+
+详细说明请参考 [快速开始指南](./QUICKSTART.md)。
+
+## 📚 学习路径
+
+本课程分为5个阶段，共10个章节，预计学习时间8-12周：
+
+### 🔗 快速导航
+- 📖 [完整学习路径](./frontend/src/app/learning-path/page.tsx) - 结构化的学习指南
+- 🏠 [项目首页](./frontend/src/app/page.tsx) - 开始学习
+- 📁 [项目结构说明](./PROJECT_STRUCTURE.md) - 了解代码组织
+- ⚡ [快速开始](./QUICKSTART.md) - 环境搭建指南
 
 ### 第一阶段：AI基础概念篇 (1-2周)
 
 #### 1. AI开发基础知识
-- [ ] [1.1 AI应用开发概述](./docs/01-basics/01-ai-overview.md)
-- [ ] [1.2 机器学习vs深度学习vs生成式AI](./docs/01-basics/02-ml-dl-generative.md)
-- [ ] [1.3 API驱动的AI开发模式](./docs/01-basics/03-api-driven-development.md)
+- [x] [1.1 AI应用开发概述](./docs/01-basics/01-ai-overview.md)
+- [x] [1.2 机器学习vs深度学习vs生成式AI](./docs/01-basics/02-ml-dl-generative.md)
+- [x] [1.3 API驱动的AI开发模式](./docs/01-basics/03-api-driven-development.md)
 
 #### 2. 大语言模型(LLM)基础
-- [ ] [2.1 LLM基本概念和工作原理](./docs/02-llm/01-llm-basics.md)
-- [ ] [2.2 主流LLM服务商对比(OpenAI, Anthropic, Google)](./docs/02-llm/02-llm-providers.md)
-- [ ] [2.3 Prompt Engineering基础](./docs/02-llm/03-prompt-engineering.md)
+- [x] [2.1 LLM基本概念和工作原理](./docs/02-llm/01-llm-basics.md)
+- [x] [2.2 主流LLM服务商对比(OpenAI, Anthropic, Google)](./docs/02-llm/02-llm-providers.md)
+- [x] [2.3 Prompt Engineering基础](./docs/02-llm/03-prompt-engineering.md)
 - [ ] [2.4 LLM API调用实战](./docs/02-llm/04-llm-api-practice.md)
 
 ### 第二阶段：核心技术栈篇 (2-3周)
 
 #### 3. LangChain框架
-- [ ] [3.1 LangChain架构和核心组件](./docs/03-langchain/01-architecture.md)
+- [x] [3.1 LangChain架构和核心组件](./docs/03-langchain/01-architecture.md)
 - [ ] [3.2 Chain链式调用](./docs/03-langchain/02-chains.md)
 - [ ] [3.3 Memory内存管理](./docs/03-langchain/03-memory.md)
 - [ ] [3.4 Agent智能体开发](./docs/03-langchain/04-agents.md)
 - [ ] [3.5 LangChain实战项目](./docs/03-langchain/05-practice.md)
 
 #### 4. RAG检索增强生成
-- [ ] [4.1 RAG概念和应用场景](./docs/04-rag/01-rag-concepts.md)
+- [x] [4.1 RAG概念和应用场景](./docs/04-rag/01-rag-concepts.md)
 - [ ] [4.2 向量数据库基础(ChromaDB, Pinecone)](./docs/04-rag/02-vector-databases.md)
 - [ ] [4.3 文档处理和向量化](./docs/04-rag/03-document-processing.md)
 - [ ] [4.4 RAG系统架构设计](./docs/04-rag/04-rag-architecture.md)
 - [ ] [4.5 RAG实战开发](./docs/04-rag/05-rag-practice.md)
 
 #### 5. AI Agent智能体
-- [ ] [5.1 Agent概念和分类](./docs/05-agents/01-agent-concepts.md)
+- [x] [5.1 Agent概念和分类](./docs/05-agents/01-agent-concepts.md)
 - [ ] [5.2 工具调用和Function Calling](./docs/05-agents/02-function-calling.md)
 - [ ] [5.3 多Agent协作系统](./docs/05-agents/03-multi-agent.md)
 - [ ] [5.4 Agent开发框架对比](./docs/05-agents/04-agent-frameworks.md)
@@ -55,7 +89,7 @@
 ### 第三阶段：前端AI集成篇 (2-3周)
 
 #### 7. 前端AI开发工具链
-- [ ] [7.1 AI SDK和库选择(Vercel AI SDK, OpenAI SDK)](./docs/07-frontend/01-ai-sdks.md)
+- [x] [7.1 AI SDK和库选择(Vercel AI SDK, OpenAI SDK)](./docs/07-frontend/01-ai-sdks.md)
 - [ ] [7.2 实时AI交互设计](./docs/07-frontend/02-realtime-ai.md)
 - [ ] [7.3 AI聊天界面开发](./docs/07-frontend/03-chat-ui.md)
 - [ ] [7.4 流式响应处理](./docs/07-frontend/04-streaming.md)
@@ -94,39 +128,42 @@
 ## 🚀 技术栈
 
 ### 后端技术
-- **Python**: FastAPI/Flask + uvicorn
-- **AI框架**: LangChain, LlamaIndex
-- **向量数据库**: ChromaDB, Pinecone
+- **语言**: Python 3.8+
+- **框架**: FastAPI + uvicorn
+- **AI框架**: LangChain, OpenAI SDK
+- **数据库**: ChromaDB (向量数据库)
 - **LLM服务**: OpenAI GPT-4, Anthropic Claude
 
 ### 前端技术
-- **框架**: React 18 + TypeScript + Vite
-- **UI组件**: Tailwind CSS + shadcn/ui
+- **框架**: React 18 + Next.js 15
+- **语言**: TypeScript
+- **样式**: Tailwind CSS
 - **AI集成**: Vercel AI SDK, OpenAI SDK
-- **状态管理**: Zustand/Redux Toolkit
+- **状态管理**: React Hooks
 
-### 工具和部署
-- **开发工具**: VS Code + AI插件
+### 开发工具
+- **编辑器**: VS Code + AI插件
 - **版本控制**: Git + GitHub
-- **部署平台**: Vercel, Railway, Docker
-- **监控**: Sentry, LogRocket
+- **包管理**: npm/pnpm
+- **部署**: Vercel (前端) + Railway (后端)
 
-## 📝 学习方式
+## 📖 使用说明
 
-### 理论学习
-- 每个章节都有详细的概念解释和代码示例
-- 配套练习题巩固理解
-- 推荐延伸阅读资源
+### 推荐学习路径
+1. **按顺序学习**: 建议按照大纲顺序学习，每个阶段都有前置依赖
+2. **动手实践**: 每个概念都要动手编码实现
+3. **项目为王**: 重点关注各章节的实战项目
+4. **循序渐进**: 从基础概念到高级应用，稳步提升
 
-### 实践练习
-- 每个技术点都有对应的代码实战
-- 循序渐进的项目开发
-- 真实场景的问题解决
+### 学习建议
+- **兼职学习**: 每周5-10小时，3-6个月完成
+- **全职学习**: 每天2-4小时，2-3个月完成
+- **按需学习**: 根据项目需要，选择相关章节
 
-### 项目驱动
-- 最终整合项目涵盖所有知识点
-- 可部署的完整AI应用
-- 面试和工作中的实际应用
+### 获取帮助
+- 📚 查看 [学习路径](./frontend/src/app/learning-path/page.tsx)
+- 🐛 提交 [GitHub Issues](https://github.com/your-username/ai-for-beginners/issues)
+- 💬 参与 [讨论区](https://github.com/your-username/ai-for-beginners/discussions)
 
 ## 🎯 学习成果
 
@@ -167,4 +204,4 @@
 
 **开始您的AI开发之旅！** 🚀
 
-让我们从 [AI应用开发概述](./docs/01-basics/01-ai-overview.md) 开始吧！
+点击 [立即开始学习](./frontend/src/app/learning-path/page.tsx) 开始第一章的学习。

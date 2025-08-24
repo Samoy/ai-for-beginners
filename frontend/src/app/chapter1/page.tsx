@@ -67,7 +67,8 @@ export default function Chapter1Page() {
           message: `连接失败: ${data.detail || "未知错误"}`,
         });
       }
-    } catch (error) {
+    } catch (error: unknown) {
+      console.error(error);
       setHealthStatus({
         status: "error",
         message: "无法连接到后端服务，请确保后端服务已启动",
@@ -325,7 +326,7 @@ export default function Chapter1Page() {
           </div>
 
           {/* 输入区域 */}
-          <div className="border-t border-t-gray-100 border-t border-t-gray-100-gray-100 bg-gray-50 p-4">
+          <div className="border-t-gray-100 border-t border-t-gray-100-gray-100 bg-gray-50 p-4">
             <div className="flex items-center space-x-3">
               {messages.length > 0 && (
                 <button

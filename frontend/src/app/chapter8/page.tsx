@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useState, useRef, useEffect } from 'react'
-import { Send, Bot, User, BookOpen, Lightbulb, Loader2, MessageSquare, Code, ArrowLeft, ArrowRight, Layers, Zap, Shield, BarChart3, Play, Building, Cloud } from 'lucide-react'
+import { Send, Bot, User, BookOpen, Lightbulb, Loader2, MessageSquare, Code, ArrowLeft, ArrowRight, Layers, Shield, BarChart3, Play, Building, Cloud } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import Link from 'next/link'
 
@@ -222,8 +222,8 @@ export default function Chapter8Page() {
         </div>
         
         <div className="flex justify-end items-center space-x-3 flex-1">
-          <Link href="/" className="inline-flex items-center space-x-2 text-gray-600 hover:text-gray-800 transition-colors bg-gray-50 hover:bg-gray-100 px-3 py-2 rounded-lg">
-            <span className="text-sm">返回主页</span>
+          <Link href="/chapter9" className="inline-flex items-center space-x-2 text-gray-600 hover:text-gray-800 transition-colors bg-purple-50 hover:bg-purple-100 px-3 py-2 rounded-lg">
+            <span className="text-sm">第九章：多模态AI应用</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>

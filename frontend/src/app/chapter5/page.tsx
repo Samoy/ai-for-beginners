@@ -12,6 +12,35 @@ interface Message {
   timestamp: Date
 }
 
+interface AgentStep {
+  id: string | number
+  description: string
+  estimated_time: string
+  tool: string
+}
+
+interface AgentLog {
+  step: string
+  duration: string
+  result: string
+}
+
+interface AgentTool {
+  name: string
+  description: string
+  category: string
+}
+
+interface AgentResult {
+  result?: string
+  status?: 'success' | 'error'
+  plan?: AgentStep[]
+  execution_log?: AgentLog[]
+  tools?: AgentTool[]
+  final_output?: string
+  [key: string]: unknown
+}
+
 export default function Chapter5Page() {
   const [messages, setMessages] = useState<Message[]>([])
   const [input, setInput] = useState('')
@@ -21,7 +50,7 @@ export default function Chapter5Page() {
   // Agent任务演示状态
   const [agentTask, setAgentTask] = useState('')
   const [agentAction, setAgentAction] = useState<'plan' | 'execute' | 'tools'>('plan')
-  const [agentResult, setAgentResult] = useState<Record<string, any> | null>(null)
+  const [agentResult, setAgentResult] = useState<AgentResult | null>(null)
   const [agentLoading, setAgentLoading] = useState(false)
   
   const messagesEndRef = useRef<HTMLDivElement>(null)
@@ -285,10 +314,10 @@ export default function Chapter5Page() {
         {/* 右侧：下一章导航 */}
         <div className="flex justify-end items-center space-x-3 flex-1">
           <Link
-            href="/"
-            className="inline-flex items-center space-x-2 text-gray-600 hover:text-gray-800 transition-colors bg-gray-50 hover:bg-gray-100 px-3 py-2 rounded-lg"
+            href="/chapter6"
+            className="inline-flex items-center space-x-2 text-gray-600 hover:text-gray-800 transition-colors bg-blue-50 hover:bg-blue-100 px-3 py-2 rounded-lg"
           >
-            <span className="text-sm">返回主页</span>
+            <span className="text-sm">第六章：MCP协议</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
@@ -429,7 +458,7 @@ export default function Chapter5Page() {
                         <div>
                           <span className="font-medium">执行计划：</span>
                           <div className="mt-2 space-y-2">
-                            {agentResult.plan.map((step: Record<string, any>, index: number) => (
+                            {agentResult.plan.map((step: AgentStep, index: number) => (
                               <div key={step.id} className="bg-white p-3 rounded border">
                                 <div className="flex items-center justify-between mb-1">
                                   <div className="font-medium text-sm">
@@ -454,7 +483,7 @@ export default function Chapter5Page() {
                         <div>
                           <span className="font-medium">执行日志：</span>
                           <div className="mt-2 space-y-2">
-                            {agentResult.execution_log.map((log: Record<string, any>, index: number) => (
+                            {agentResult.execution_log.map((log: AgentLog, index: number) => (
                               <div key={index} className="bg-white p-3 rounded border">
                                 <div className="flex items-center justify-between mb-1">
                                   <div className="font-medium text-sm">{log.step}</div>
@@ -470,12 +499,11 @@ export default function Chapter5Page() {
                         </div>
                       )}
 
-                      {/* 可用工具列表 */}
-                      {agentResult.tools && (
+                      {agentResult.tools && agentResult.tools.length > 0 && (
                         <div>
                           <span className="font-medium">可用工具：</span>
                           <div className="mt-2 grid grid-cols-1 md:grid-cols-2 gap-2">
-                            {agentResult.tools.map((tool: Record<string, any>, index: number) => (
+                            {agentResult.tools.map((tool: AgentTool, index: number) => (
                               <div key={index} className="bg-white p-3 rounded border">
                                 <div className="font-medium text-sm text-purple-700">
                                   {tool.name}
@@ -492,19 +520,18 @@ export default function Chapter5Page() {
                         </div>
                       )}
 
-                      {/* 最终输出 */}
                       {agentResult.final_output && (
                         <div>
                           <span className="font-medium">最终输出：</span>
                           <div className="mt-2 bg-green-50 p-3 rounded border border-green-200">
                             <div className="text-sm text-green-800">
-                              {agentResult.final_output}
+                              {String(agentResult.final_output)}
                             </div>
                           </div>
                         </div>
                       )}
 
-                      {agentResult.metadata && (
+                      {agentResult.metadata as object && (
                         <div>
                           <span className="font-medium">元数据：</span>
                           <pre className="mt-2 text-xs bg-white p-3 rounded border overflow-x-auto">

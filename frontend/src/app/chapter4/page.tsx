@@ -12,11 +12,12 @@ interface Message {
   timestamp: Date
 }
 
-interface DocumentChunk {
-  id: string
-  content: string
-  start_pos?: number
-  end_pos?: number
+interface DemoResult {
+  status: 'success' | 'error'
+  result: string
+  chunks?: Array<{id?: string; content: string} | string>
+  documents?: SearchResult[]
+  metadata?: Record<string, unknown>
 }
 
 interface SearchResult {
@@ -38,7 +39,7 @@ export default function Chapter4Page() {
   // 文档处理演示状态
   const [demoContent, setDemoContent] = useState('')
   const [demoAction, setDemoAction] = useState<'chunk' | 'embed' | 'search'>('chunk')
-  const [demoResult, setDemoResult] = useState<any>(null)
+  const [demoResult, setDemoResult] = useState<DemoResult | null>(null)
   const [demoLoading, setDemoLoading] = useState(false)
   
   const messagesEndRef = useRef<HTMLDivElement>(null)
@@ -334,10 +335,10 @@ React组件 → API调用 → RAG处理 → 结果渲染
         {/* 右侧：下一章导航 */}
         <div className="flex justify-end items-center space-x-3 flex-1">
           <Link
-            href="/"
-            className="inline-flex items-center space-x-2 text-gray-600 hover:text-gray-800 transition-colors bg-gray-50 hover:bg-gray-100 px-3 py-2 rounded-lg"
+            href="/chapter5"
+            className="inline-flex items-center space-x-2 text-gray-600 hover:text-gray-800 transition-colors bg-purple-50 hover:bg-purple-100 px-3 py-2 rounded-lg"
           >
-            <span className="text-sm">返回主页</span>
+            <span className="text-sm">第五章：AI Agent智能体</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
@@ -397,7 +398,7 @@ React组件 → API调用 → RAG处理 → 结果渲染
                   ].map((option) => (
                     <button
                       key={option.value}
-                      onClick={() => setDemoAction(option.value as any)}
+                      onClick={() => setDemoAction(option.value as 'chunk' | 'embed' | 'search')}
                       className={cn(
                         "flex items-center space-x-2 px-4 py-2 rounded-lg border transition-colors",
                         demoAction === option.value
@@ -475,7 +476,7 @@ React组件 → API调用 → RAG处理 → 结果渲染
                         <div>
                           <span className="font-medium">分块结果：</span>
                           <div className="mt-2 space-y-2">
-                            {demoResult.chunks.slice(0, 3).map((chunk: any, index: number) => (
+                            {demoResult.chunks.slice(0, 3).map((chunk: {id?: string; content: string} | string, index: number) => (
                               <div key={index} className="bg-white p-3 rounded border">
                                 <div className="text-xs text-gray-500 mb-1">
                                   {typeof chunk === 'object' ? `块 ${chunk.id}` : `块 ${index + 1}`}

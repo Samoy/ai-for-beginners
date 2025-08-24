@@ -2,7 +2,7 @@
 
 import React, { useState, useRef, useEffect } from 'react'
 import { Send, Bot, User, BookOpen, Lightbulb, Loader2, MessageSquare, Code, ArrowLeft, ArrowRight, 
-         Cloud, Container, Monitor, Server, GitBranch, Play, BarChart3, CheckCircle, Clock, Zap } from 'lucide-react'
+         Cloud, Container, Monitor, Server, GitBranch, Play, BarChart3, CheckCircle } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import Link from 'next/link'
 

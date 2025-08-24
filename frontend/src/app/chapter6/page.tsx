@@ -12,6 +12,59 @@ interface Message {
   timestamp: Date
 }
 
+interface ServerInfo {
+  name: string
+  version: string
+  description: string
+}
+
+interface McpCapabilities {
+  server_info: ServerInfo
+  protocol_version: string
+  capabilities: Record<string, string>
+  supported_transports: string[]
+}
+
+interface McpTool {
+  name: string
+  description: string
+  category: string
+  input_schema: {
+    required?: string[]
+  }
+}
+
+interface McpResource {
+  name: string
+  description: string
+  uri: string
+  mime_type: string
+}
+
+interface ProtocolInfo {
+  protocol_name: string
+  version: string
+  specification_url: string
+  features: Record<string, string>
+  message_types: string[]
+  transport_layers: string[]
+}
+
+interface McpResult {
+  result?: string
+  status?: 'success' | 'error'
+  capabilities?: McpCapabilities
+  tools?: McpTool[]
+  categories?: string[]
+  resources?: McpResource[]
+  resource_types?: string[]
+  tool_result?: object;
+  execution_time?: string
+  protocol_info?: ProtocolInfo
+  supported_actions?: string[]
+  [key: string]: unknown
+}
+
 export default function Chapter6Page() {
   const [messages, setMessages] = useState<Message[]>([])
   const [input, setInput] = useState('')
@@ -21,7 +74,7 @@ export default function Chapter6Page() {
   // MCP协议演示状态
   const [mcpOperation, setMcpOperation] = useState<'capabilities' | 'list_tools' | 'call_tool' | 'list_resources' | 'protocol_info'>('capabilities')
   const [mcpParams, setMcpParams] = useState('')
-  const [mcpResult, setMcpResult] = useState<Record<string, any> | null>(null)
+  const [mcpResult, setMcpResult] = useState<McpResult | null>(null)
   const [mcpLoading, setMcpLoading] = useState(false)
   
   const messagesEndRef = useRef<HTMLDivElement>(null)
@@ -280,10 +333,10 @@ export default function Chapter6Page() {
         {/* 右侧：下一章导航 */}
         <div className="flex justify-end items-center space-x-3 flex-1">
           <Link
-            href="/"
-            className="inline-flex items-center space-x-2 text-gray-600 hover:text-gray-800 transition-colors bg-gray-50 hover:bg-gray-100 px-3 py-2 rounded-lg"
+            href="/chapter7"
+            className="inline-flex items-center space-x-2 text-gray-600 hover:text-gray-800 transition-colors bg-purple-50 hover:bg-purple-100 px-3 py-2 rounded-lg"
           >
-            <span className="text-sm">返回主页</span>
+            <span className="text-sm">第七章：前端AI工具链</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
@@ -345,7 +398,7 @@ export default function Chapter6Page() {
                   ].map((option) => (
                     <button
                       key={option.value}
-                      onClick={() => setMcpOperation(option.value as any)}
+                      onClick={() => setMcpOperation(option.value as 'capabilities' | 'list_tools' | 'call_tool' | 'list_resources' | 'protocol_info')}
                       className={cn(
                         "flex items-center space-x-2 px-3 py-2 rounded-lg border transition-colors text-sm",
                         mcpOperation === option.value
@@ -481,7 +534,7 @@ export default function Chapter6Page() {
                       </div>
 
                       {/* 能力发现结果 */}
-                      {mcpResult.capabilities && (
+                      {mcpResult.capabilities && typeof mcpResult.capabilities === 'object' && (
                         <div>
                           <span className="font-medium">服务器能力：</span>
                           <div className="mt-2 space-y-3">
@@ -497,7 +550,7 @@ export default function Chapter6Page() {
                             <div className="bg-white p-3 rounded border">
                               <div className="font-medium text-sm text-green-700 mb-2">支持的能力</div>
                               <div className="grid grid-cols-2 gap-2 text-sm">
-                                {Object.entries(mcpResult.capabilities.capabilities).map(([key, value]: [string, any]) => (
+                                {Object.entries(mcpResult.capabilities.capabilities).map(([key, value]: [string, unknown]) => (
                                   <div key={key} className="flex items-center space-x-2">
                                     <CheckCircle className="w-3 h-3 text-green-500" />
                                     <span className="capitalize">{key}</span>
@@ -519,8 +572,7 @@ export default function Chapter6Page() {
                         </div>
                       )}
 
-                      {/* 工具列表结果 */}
-                      {mcpResult.tools && (
+                      {mcpResult.tools && Array.isArray(mcpResult.tools) && mcpResult.tools.length > 0 && (
                         <div>
                           <span className="font-medium">可用工具：</span>
                           <div className="mt-2 space-y-3">
@@ -537,7 +589,7 @@ export default function Chapter6Page() {
                               </div>
                             </div>
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                              {mcpResult.tools.map((tool: any, index: number) => (
+                              {mcpResult.tools.map((tool: McpTool, index: number) => (
                                 <div key={index} className="bg-white p-3 rounded border">
                                   <div className="font-medium text-sm text-blue-700 mb-1">
                                     {tool.name}
@@ -550,7 +602,7 @@ export default function Chapter6Page() {
                                   </div>
                                   <div className="text-xs">
                                     <span className="font-medium">必需参数: </span>
-                                    {tool.input_schema.required?.join(', ') || '无'}
+                                    {(tool.input_schema.required as string[])?.join(', ') || '无'}
                                   </div>
                                 </div>
                               ))}
@@ -559,7 +611,6 @@ export default function Chapter6Page() {
                         </div>
                       )}
 
-                      {/* 工具调用结果 */}
                       {mcpResult.tool_result && (
                         <div>
                           <span className="font-medium">工具执行结果：</span>
@@ -568,7 +619,7 @@ export default function Chapter6Page() {
                               <div className="font-medium text-sm text-green-700 mb-2">执行信息</div>
                               <div className="text-sm space-y-1">
                                 {mcpResult.execution_time && (
-                                  <div><span className="font-medium">执行时间：</span>{mcpResult.execution_time}</div>
+                                  <div><span className="font-medium">执行时间：</span>{String(mcpResult.execution_time)}</div>
                                 )}
                                 <div><span className="font-medium">状态：</span>执行成功</div>
                               </div>
@@ -583,7 +634,6 @@ export default function Chapter6Page() {
                         </div>
                       )}
 
-                      {/* 资源列表结果 */}
                       {mcpResult.resources && (
                         <div>
                           <span className="font-medium">可用资源：</span>
@@ -601,7 +651,7 @@ export default function Chapter6Page() {
                               </div>
                             </div>
                             <div className="grid grid-cols-1 gap-3">
-                              {mcpResult.resources.map((resource: any, index: number) => (
+                              {mcpResult.resources.map((resource: McpResource, index: number) => (
                                 <div key={index} className="bg-white p-3 rounded border">
                                   <div className="font-medium text-sm text-blue-700 mb-1">
                                     {resource.name}
@@ -620,7 +670,6 @@ export default function Chapter6Page() {
                         </div>
                       )}
 
-                      {/* 协议信息结果 */}
                       {mcpResult.protocol_info && (
                         <div>
                           <span className="font-medium">协议信息：</span>
@@ -642,7 +691,7 @@ export default function Chapter6Page() {
                             <div className="bg-white p-3 rounded border">
                               <div className="font-medium text-sm text-green-700 mb-2">协议特性</div>
                               <div className="grid grid-cols-2 gap-2 text-sm">
-                                {Object.entries(mcpResult.protocol_info.features).map(([key, value]: [string, any]) => (
+                                {Object.entries(mcpResult.protocol_info.features).map(([key, value]: [string, unknown]) => (
                                   <div key={key} className="flex items-center space-x-2">
                                     {value ? (
                                       <CheckCircle className="w-3 h-3 text-green-500" />
@@ -678,7 +727,6 @@ export default function Chapter6Page() {
                         </div>
                       )}
 
-                      {/* 错误信息展示 */}
                       {mcpResult.status === 'error' && mcpResult.supported_actions && (
                         <div>
                           <span className="font-medium">支持的操作：</span>
@@ -692,7 +740,6 @@ export default function Chapter6Page() {
                         </div>
                       )}
 
-                      {/* 原始响应数据（调试用） */}
                       <details className="mt-4">
                         <summary className="font-medium text-gray-600 cursor-pointer hover:text-gray-800">
                           查看原始响应数据

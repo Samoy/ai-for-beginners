@@ -7,7 +7,6 @@ import {
   User,
   BookOpen,
   Lightbulb,
-  History,
   Loader2,
   MessageSquare,
   Code,
@@ -424,13 +423,13 @@ print(result)`,
           </div>
         </div>
         
-        {/* 右侧：下一章导航（第三章是最后一章，显示返回主页） */}
+        {/* 右侧：下一章导航 */}
         <div className="flex justify-end items-center space-x-3">
           <Link
-            href="/"
-            className="inline-flex items-center space-x-2 text-gray-600 hover:text-gray-800 transition-colors bg-gray-50 hover:bg-gray-100 px-3 py-2 rounded-lg"
+            href="/chapter4"
+            className="inline-flex items-center space-x-2 text-gray-600 hover:text-gray-800 transition-colors bg-orange-50 hover:bg-orange-100 px-3 py-2 rounded-lg"
           >
-            <span className="text-sm">返回主页</span>
+            <span className="text-sm">第四章：RAG检索增强生成</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>

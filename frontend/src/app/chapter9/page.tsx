@@ -228,8 +228,8 @@ export default function Chapter9Page() {
         </div>
         
         <div className="flex justify-end items-center space-x-3 flex-1">
-          <Link href="/" className="inline-flex items-center space-x-2 text-gray-600 hover:text-gray-800 transition-colors bg-gray-50 hover:bg-gray-100 px-3 py-2 rounded-lg">
-            <span className="text-sm">返回主页</span>
+          <Link href="/chapter10" className="inline-flex items-center space-x-2 text-gray-600 hover:text-gray-800 transition-colors bg-cyan-50 hover:bg-cyan-100 px-3 py-2 rounded-lg">
+            <span className="text-sm">第十章：AI应用部署运维</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
