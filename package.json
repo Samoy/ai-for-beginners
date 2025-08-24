@@ -1,0 +1,56 @@
+{
+  "name": "ai-for-beginners",
+  "version": "1.0.0",
+  "description": "AI开发学习指南 - 从零到实战",
+  "main": "index.js",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "setup": "npm run setup:python && npm run setup:frontend",
+    "setup:python": "cd backend && pip install -r requirements.txt",
+    "setup:frontend": "npm install",
+    "backend": "cd backend && uvicorn main:app --reload --host 0.0.0.0 --port 8000",
+    "docs:dev": "vitepress dev docs",
+    "docs:build": "vitepress build docs"
+  },
+  "keywords": [
+    "AI",
+    "LLM",
+    "LangChain",
+    "RAG",
+    "Agent",
+    "OpenAI",
+    "机器学习",
+    "前端开发"
+  ],
+  "author": "AI Learning Team",
+  "license": "MIT",
+  "dependencies": {
+    "ai": "^3.0.0",
+    "next": "14.0.0",
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0",
+    "typescript": "^5.0.0",
+    "@types/react": "^18.0.0",
+    "@types/react-dom": "^18.0.0",
+    "tailwindcss": "^3.3.0",
+    "lucide-react": "^0.300.0",
+    "class-variance-authority": "^0.7.0",
+    "clsx": "^2.0.0",
+    "tailwind-merge": "^2.0.0"
+  },
+  "devDependencies": {
+    "eslint": "^8.0.0",
+    "eslint-config-next": "14.0.0",
+    "@tailwindcss/typography": "^0.5.10",
+    "autoprefixer": "^10.4.16",
+    "postcss": "^8.4.32",
+    "vitepress": "^1.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  }
+}
