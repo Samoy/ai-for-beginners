@@ -4,67 +4,111 @@
 
 ## 📋 环境要求
 
+### 前端环境
 - **Node.js**: 18.0.0+
-- **Python**: 3.9+
+- **npm**: 最新版本
+
+### 后端环境
+- **Python**: 3.8+
+- **pip**: 最新版本
+
+### 开发工具
 - **Git**: 最新版本
-- **VS Code**: 推荐使用
+- **VS Code**: 推荐使用（支持TypeScript和Python）
 
 ## ⚡ 一键环境搭建
 
 ### 1. 克隆项目并安装依赖
 
 ```bash
-# 如果您是直接创建的项目，跳过克隆步骤
-# git clone https://github.com/your-username/ai-for-beginners.git
+# 克隆项目（如果是直接创建的项目，跳过此步骤）
+# git clone https://github.com/samoy/ai-for-beginners.git
 cd ai-for-beginners
 
 # 安装前端依赖
+cd frontend
 npm install
+cd ..
 
 # 创建Python虚拟环境
 python3 -m venv venv
 source venv/bin/activate  # Windows: venv\Scripts\activate
 
-# 安装Python依赖
+# 安装后端依赖
+cd backend
 pip install -r requirements.txt
+cd ..
 ```
 
 ### 2. 配置环境变量
 
-创建 `.env.local` 文件：
+#### 后端环境变量
+
+创建后端 `.env` 文件：
 
 ```bash
 # 复制环境变量模板
-cp .env.example .env.local
+cp .env.example .env
 ```
 
-编辑 `.env.local` 文件，添加您的API密钥：
+编辑 `.env` 文件，添加您的API密钥：
 
 ```env
-# OpenAI配置
-OPENAI_BASE_URL=your-openai-api-base-url-here
-OPENAI_API_KEY=sk-your-openai-key-here
+# AI服务配置（推荐使用DeepSeek）
+OPENAI_API_KEY=sk-your-deepseek-api-key-here
+OPENAI_BASE_URL=https://api.deepseek.com/v1
 
-# Anthropic配置
+# 或使用OpenAI官方API
+# OPENAI_API_KEY=sk-your-openai-key-here
+# OPENAI_BASE_URL=https://api.openai.com/v1
+
+# 可选：Anthropic配置
 ANTHROPIC_API_KEY=sk-ant-your-anthropic-key-here
 
-# 向量数据库配置
-PINECONE_API_KEY=your-pinecone-key-here
-PINECONE_ENVIRONMENT=your-pinecone-env
+# 应用配置
+APP_ENV=development
+CORS_ORIGINS=http://localhost:3000,http://127.0.0.1:3000
 
-# 开发配置
-NODE_ENV=development
+# AI模型配置
+MAX_TOKENS=2048
+TEMPERATURE=0.7
+```
+
+#### 前端环境变量
+
+创建前端 `.env.local` 文件：
+
+```bash
+cd frontend
+cp .env.example .env.local  # 如果存在模板文件
+# 或直接创建
+touch .env.local
+```
+
+编辑 `frontend/.env.local` 文件：
+
+```env
+# API配置
 NEXT_PUBLIC_API_URL=http://localhost:8000
+NODE_ENV=development
 ```
 
 ### 3. 获取API密钥
 
-#### OpenAI API密钥
+#### DeepSeek API密钥（推荐）
+1. 访问 [DeepSeek Platform](https://platform.deepseek.com/)
+2. 注册账号并登录
+3. 进入 "API Keys" 页面
+4. 创建新的API密钥
+5. 复制密钥到后端 `.env` 文件
+6. 设置 `OPENAI_BASE_URL=https://api.deepseek.com/v1`
+
+#### OpenAI API密钥（可选）
 1. 访问 [OpenAI Platform](https://platform.openai.com/)
 2. 注册账号并登录
 3. 进入 "API Keys" 页面
 4. 点击 "Create new secret key"
-5. 复制密钥到 `.env.local`
+5. 复制密钥到后端 `.env` 文件
 
 #### Anthropic API密钥（可选）
 1. 访问 [Anthropic Console](https://console.anthropic.com/)
@@ -74,220 +118,42 @@ NEXT_PUBLIC_API_URL=http://localhost:8000
 ### 4. 验证安装
 
 ```bash
-# 测试Python环境
-python -c "import langchain; print('✅ LangChain安装成功')"
+# 测试Python环境（在激活虚拟环境后）
+cd backend
+python -c "import fastapi; print('✅ FastAPI安装成功')"
 python -c "import openai; print('✅ OpenAI SDK安装成功')"
+cd ..
 
 # 测试Node.js环境
+cd frontend
 node -v
 npm -v
+cd ..
 ```
 
-## 🎯 第一个AI应用
+## 🎯 验证AI应用
 
-让我们创建一个简单的AI聊天应用来验证环境配置：
+当前项目已经包含完整的AI学习应用，让我们验证环境配置：
 
 ### 后端API (Python + FastAPI)
 
-创建 `backend/main.py`：
+后端服务已在 `backend/main.py` 中实现，包含以下功能：
 
-```python
-from fastapi import FastAPI
-from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel
-import openai
-import os
-from dotenv import load_dotenv
+- **通用AI对话**: `/api/chat` - 支持流式响应
+- **专业概念解释**: 10个专门的概念解释端点
+- **健康检查**: `/api/health` - 服务状态监控
+- **CORS配置**: 支持前端跨域访问
+- **多AI模型**: 支持OpenAI、DeepSeek、Anthropic等
 
-# 加载环境变量
-load_dotenv()
+### 前端界面 (Next.js 15 + React 19)
 
-app = FastAPI()
+前端应用已在 `frontend/src/app/` 中实现，包含以下功能：
 
-# 配置CORS
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["http://localhost:3000"],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
-
-# 配置OpenAI
-openai.api_key = os.getenv("OPENAI_API_KEY")
-
-class ChatRequest(BaseModel):
-    message: str
-
-class ChatResponse(BaseModel):
-    response: str
-
-@app.post("/chat", response_model=ChatResponse)
-async def chat(request: ChatRequest):
-    try:
-        response = openai.chat.completions.create(
-            model="gpt-3.5-turbo",
-            messages=[
-                {"role": "system", "content": "你是一个友好的AI助手，专门帮助学习AI开发。"},
-                {"role": "user", "content": request.message}
-            ],
-            max_tokens=500,
-            temperature=0.7
-        )
-        
-        return ChatResponse(
-            response=response.choices[0].message.content
-        )
-    except Exception as e:
-        return ChatResponse(response=f"抱歉，发生了错误：{str(e)}")
-
-@app.get("/")
-async def root():
-    return {"message": "AI学习助手API已启动！"}
-
-if __name__ == "__main__":
-    import uvicorn
-    uvicorn.run(app, host="0.0.0.0", port=8000)
-```
-
-### 前端界面 (React + TypeScript)
-
-创建 `pages/index.tsx`：
-
-```typescript
-import { useState } from 'react'
-import Head from 'next/head'
-
-interface Message {
-  role: 'user' | 'assistant'
-  content: string
-}
-
-export default function Home() {
-  const [messages, setMessages] = useState<Message[]>([])
-  const [input, setInput] = useState('')
-  const [loading, setLoading] = useState(false)
-
-  const sendMessage = async () => {
-    if (!input.trim()) return
-
-    const userMessage: Message = { role: 'user', content: input }
-    setMessages(prev => [...prev, userMessage])
-    setInput('')
-    setLoading(true)
-
-    try {
-      const response = await fetch('http://localhost:8000/chat', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ message: input }),
-      })
-
-      const data = await response.json()
-      const assistantMessage: Message = { 
-        role: 'assistant', 
-        content: data.response 
-      }
-      
-      setMessages(prev => [...prev, assistantMessage])
-    } catch (error) {
-      console.error('聊天错误:', error)
-      setMessages(prev => [...prev, { 
-        role: 'assistant', 
-        content: '抱歉，网络连接出现问题。' 
-      }])
-    } finally {
-      setLoading(false)
-    }
-  }
-
-  return (
-    <>
-      <Head>
-        <title>AI学习助手</title>
-        <meta name="description" content="AI开发学习的第一个应用" />
-      </Head>
-
-      <div className="min-h-screen bg-gray-50 p-4">
-        <div className="max-w-2xl mx-auto bg-white rounded-lg shadow-lg">
-          {/* 标题 */}
-          <div className="p-4 ">
-            <h1 className="text-2xl font-bold text-center">🤖 AI学习助手</h1>
-            <p className="text-gray-600 text-center mt-2">
-              您的第一个AI应用 - 开始学习之旅！
-            </p>
-          </div>
-
-          {/* 聊天区域 */}
-          <div className="h-96 overflow-y-auto p-4 space-y-4">
-            {messages.length === 0 && (
-              <div className="text-center text-gray-500 mt-8">
-                <p>👋 你好！我是AI学习助手</p>
-                <p>问我任何关于AI开发的问题吧！</p>
-              </div>
-            )}
-            
-            {messages.map((message, index) => (
-              <div
-                key={index}
-                className={`flex ${
-                  message.role === 'user' ? 'justify-end' : 'justify-start'
-                }`}
-              >
-                <div
-                  className={`max-w-xs lg:max-w-md px-4 py-2 rounded-lg ${
-                    message.role === 'user'
-                      ? 'bg-blue-500 text-white'
-                      : 'bg-gray-200 text-gray-800'
-                  }`}
-                >
-                  {message.content}
-                </div>
-              </div>
-            ))}
-            
-            {loading && (
-              <div className="flex justify-start">
-                <div className="bg-gray-200 px-4 py-2 rounded-lg">
-                  <div className="flex space-x-1">
-                    <div className="w-2 h-2 bg-gray-500 rounded-full animate-bounce"></div>
-                    <div className="w-2 h-2 bg-gray-500 rounded-full animate-bounce" style={{animationDelay: '0.1s'}}></div>
-                    <div className="w-2 h-2 bg-gray-500 rounded-full animate-bounce" style={{animationDelay: '0.2s'}}></div>
-                  </div>
-                </div>
-              </div>
-            )}
-          </div>
-
-          {/* 输入区域 */}
-          <div className="p-4 border-t border-t-gray-100">
-            <div className="flex space-x-2">
-              <input
-                type="text"
-                value={input}
-                onChange={(e) => setInput(e.target.value)}
-                onKeyPress={(e) => e.key === 'Enter' && sendMessage()}
-                placeholder="输入您的问题..."
-                className="flex-1 px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-                disabled={loading}
-              />
-              <button
-                onClick={sendMessage}
-                disabled={loading || !input.trim()}
-                className="px-6 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 disabled:opacity-50 disabled:cursor-not-allowed"
-              >
-                发送
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </>
-  )
-}
-```
+- **学习路径指南**: `/learning-path` - 完整的学习路径展示
+- **10个交互式章节**: `/chapter1` 到 `/chapter10` - 每章包含概念学习、功能演示、智能问答
+- **响应式设计**: 完美适配桌面和移动设备
+- **现代化UI**: 基于Tailwind CSS 4的美观界面
+- **实时AI对话**: 流式响应的AI聊天体验
 
 ## 🏃‍♂️ 运行应用
 
@@ -307,6 +173,7 @@ uvicorn main:app --reload --host 0.0.0.0 --port 8000
 ```bash
 # 新开一个终端
 # 启动Next.js开发服务器
+cd frontend
 npm run dev
 ```
 
@@ -323,21 +190,33 @@ npm run dev
 ### API密钥问题
 
 ```bash
-# 检查环境变量是否正确加载
-python -c "import os; print(os.getenv('OPENAI_API_KEY')[:10] + '...')"
+# 检查后端环境变量
+cd backend
+python -c "import os; from dotenv import load_dotenv; load_dotenv(); print('API Key:', os.getenv('OPENAI_API_KEY', 'Not Set')[:10] + '...')"
 ```
 
 ### 依赖安装问题
 
 ```bash
-# 升级pip和重新安装
+# 后端依赖问题
+cd backend
 pip install --upgrade pip
 pip install -r requirements.txt --upgrade
+
+# 前端依赖问题
+cd frontend
+npm install --legacy-peer-deps
+# 或清除缓存后重新安装
+npm cache clean --force
+rm -rf node_modules package-lock.json
+npm install
 ```
 
 ### CORS错误
 
-确保后端的CORS配置正确，允许前端域名访问。
+确保：
+1. 后端的CORS配置包含前端域名 `http://localhost:3000`
+2. 前端的API URL配置正确 `http://localhost:8000`
 
 ### 端口占用
 
@@ -348,13 +227,28 @@ lsof -i :3000  # 前端端口
 
 # 杀死占用进程
 kill -9 <PID>
+
+# 使用不同端口启动
+uvicorn main:app --port 8001  # 后端
+npm run dev -- --port 3001   # 前端
+```
+
+### 虚拟环境问题
+
+```bash
+# 重新创建虚拟环境
+rm -rf venv
+python3 -m venv venv
+source venv/bin/activate
+cd backend
+pip install -r requirements.txt
 ```
 
 ## 📚 下一步学习
 
 环境搭建完成后，建议按以下顺序学习：
 
-1. **📖 阅读文档**: 从 [AI应用开发概述](./docs/01-basics/01-ai-overview.md) 开始
+1. **📖 阅读文档**: 从 [AI应用开发概述](./docs/01-basics/ai-basics.md) 开始
 2. **🛠️ 动手实践**: 完成每章节的代码练习
 3. **🎯 项目实战**: 逐步完善这个聊天应用
 4. **🚀 部署上线**: 学习如何部署到云平台
@@ -371,8 +265,8 @@ kill -9 <PID>
 您已经成功搭建了AI开发环境并创建了第一个AI应用！
 
 现在让我们开始系统性的学习AI开发技术栈。下一步请阅读：
-👉 [AI应用开发概述](./docs/01-basics/01-ai-overview.md)
+👉 [AI应用开发概述](./docs/01-basics/ai-basics.md)
 
 ---
 
-如果遇到任何问题，请查看 [常见问题文档](./docs/troubleshooting.md) 或在GitHub Issues中提问。
+如果遇到任何问题，请在GitHub Issues中提问.

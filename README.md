@@ -22,7 +22,7 @@
 ### 本地运行
 ```bash
 # 克隆项目
-git clone https://github.com/your-username/ai-for-beginners.git
+git clone https://github.com/samoy/ai-for-beginners.git
 cd ai-for-beginners
 
 # 安装依赖
