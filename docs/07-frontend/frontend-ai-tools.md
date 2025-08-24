@@ -750,6 +750,95 @@ const filterMessage = (content: string): string => {
 };
 ```
 
+### 实时协作功能
+
+#### WebSocket实时通信
+```typescript
+// 实时协作聊天
+class RealtimeAIChat {
+  private ws: WebSocket
+  private roomId: string
+  
+  constructor(roomId: string) {
+    this.roomId = roomId
+    this.ws = new WebSocket(`ws://localhost:8000/ws/${roomId}`)
+    this.setupEventListeners()
+  }
+  
+  private setupEventListeners() {
+    this.ws.onmessage = (event) => {
+      const data = JSON.parse(event.data)
+      this.handleMessage(data)
+    }
+  }
+  
+  sendMessage(message: string, userId: string) {
+    this.ws.send(JSON.stringify({
+      type: 'user_message',
+      message,
+      userId,
+      timestamp: Date.now()
+    }))
+  }
+  
+  private handleMessage(data: any) {
+    switch (data.type) {
+      case 'ai_response':
+        this.displayAIResponse(data.message, data.streaming)
+        break
+      case 'user_typing':
+        this.showTypingIndicator(data.userId)
+        break
+      case 'user_joined':
+        this.showUserJoined(data.userId)
+        break
+    }
+  }
+}
+```
+
+#### 多用户状态同步
+```typescript
+// 多用户聊天状态管理
+interface CollaborativeState {
+  participants: User[]
+  messages: Message[]
+  typingUsers: Set<string>
+  aiStatus: 'idle' | 'thinking' | 'responding'
+}
+
+const useCollaborativeChat = (roomId: string) => {
+  const [state, setState] = useState<CollaborativeState>({
+    participants: [],
+    messages: [],
+    typingUsers: new Set(),
+    aiStatus: 'idle'
+  })
+  
+  useEffect(() => {
+    const chatRoom = new RealtimeAIChat(roomId)
+    
+    chatRoom.onParticipantJoined = (user) => {
+      setState(prev => ({
+        ...prev,
+        participants: [...prev.participants, user]
+      }))
+    }
+    
+    chatRoom.onTyping = (userId) => {
+      setState(prev => ({
+        ...prev,
+        typingUsers: new Set([...prev.typingUsers, userId])
+      }))
+    }
+    
+    return () => chatRoom.disconnect()
+  }, [roomId])
+  
+  return state
+}
+```
+
 ## 🎯 本章小结
 
 通过本章学习，你应该掌握：
@@ -760,12 +849,7 @@ const filterMessage = (content: string): string => {
 4. **性能优化**：了解前端AI应用的性能优化策略
 5. **安全实践**：掌握前端AI应用的安全开发规范
 
-## 🚀 下一步学习
-
-- **第7.2章**: [实时AI交互设计进阶](./02-realtime-ai.md)
-- **第7.3章**: [AI聊天界面开发实战](./03-chat-ui.md)
-- **第7.4章**: [流式响应处理深入](./04-streaming.md)
-- **第7.5章**: [前端AI工具链实战项目](./05-frontend-practice.md)
+**下一步**: 学习[第八章：AI应用架构设计](../08-architecture/ai-architecture.md)，学习如何设计生产级AI应用架构。
 
 ## 💡 思考练习
 
@@ -775,4 +859,8 @@ const filterMessage = (content: string): string => {
 
 ---
 
-**构建现代化的前端AI应用，让AI无缝融入用户体验！** 🎨
+**关键要点**: 
+- Vercel AI SDK 是前端AI开发的首选工具，提供了完整的流式处理能力
+- 流式响应是现代AI应用的标准特性，需要合理处理用户体验和错误情况
+- 前端AI应用的安全性主要体现在API密钥保护和输入验证上
+- 组件化设计让AI功能可以模块化集成到现有应用中

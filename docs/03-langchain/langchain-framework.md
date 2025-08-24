@@ -367,6 +367,59 @@ chain = LLMChain(
 )
 ```
 
+### 生产环境配置
+
+#### 环境变量管理
+```python
+# config.py
+import os
+from typing import Optional
+
+class LangChainConfig:
+    def __init__(self):
+        self.openai_api_key = os.getenv('OPENAI_API_KEY')
+        self.anthropic_api_key = os.getenv('ANTHROPIC_API_KEY')
+        self.model_name = os.getenv('DEFAULT_MODEL', 'gpt-3.5-turbo')
+        self.max_tokens = int(os.getenv('MAX_TOKENS', '1000'))
+        self.temperature = float(os.getenv('TEMPERATURE', '0.7'))
+    
+    def validate(self):
+        if not self.openai_api_key:
+            raise ValueError('OPENAI_API_KEY is required')
+        return True
+```
+
+#### 连接池和限流
+```python
+# rate_limiter.py
+import asyncio
+from asyncio import Semaphore
+from typing import Dict
+
+class RateLimiter:
+    def __init__(self, max_requests_per_minute: int = 60):
+        self.semaphore = Semaphore(max_requests_per_minute)
+        self.request_times: Dict[str, list] = {}
+    
+    async def acquire(self, user_id: str = 'default'):
+        await self.semaphore.acquire()
+        
+        # 清理过期记录
+        current_time = asyncio.get_event_loop().time()
+        if user_id not in self.request_times:
+            self.request_times[user_id] = []
+        
+        self.request_times[user_id] = [
+            t for t in self.request_times[user_id] 
+            if current_time - t < 60
+        ]
+        
+        self.request_times[user_id].append(current_time)
+        
+    def release(self):
+        self.semaphore.release()
+```
+
 ## 🎯 本章小结
 
 通过本章学习，你应该掌握：
@@ -376,11 +429,7 @@ chain = LLMChain(
 3. **与前端集成**：如何在Web应用中使用LangChain
 4. **最佳实践**：错误处理、性能优化、监控调试
 
-## 🚀 下一步学习
-
-- **第3.2章**: [Chain链式调用详解](./02-chains.md)
-- **第3.3章**: [Memory内存管理](./03-memory.md)
-- **第3.4章**: [Agent智能体开发](./04-agents.md)
+**下一步**: 学习[第四章：RAG检索增强生成](../04-rag/rag-systems.md)，学习如何结合LangChain构建知识问答系统。
 
 ## 💡 思考练习
 
@@ -390,4 +439,8 @@ chain = LLMChain(
 
 ---
 
-**继续深入学习LangChain，开启AI应用开发的进阶之旅！** 🚀
+**关键要点**: 
+- LangChain是构建LLM应用的强大框架，提供了模块化的组件架构
+- Chain思维让复杂的AI流程可以分解为可管理的步骤
+- Memory系统是构建对话式AI应用的关键
+- Tools扩展让AI具备了调用外部服务的能力

@@ -363,12 +363,7 @@ interface RAGOptimization {
 4. **应用场景**：识别RAG技术的适用场景和优势
 5. **前端集成**：从前端开发角度理解RAG应用设计
 
-## 🚀 下一步学习
-
-- **第4.2章**: [向量数据库基础](./02-vector-databases.md)
-- **第4.3章**: [文档处理和向量化](./03-document-processing.md)
-- **第4.4章**: [RAG系统架构设计](./04-rag-architecture.md)
-- **第4.5章**: [RAG实战开发](./05-rag-practice.md)
+**下一步**: 学习[第五章：AI Agent智能体](../05-agents/ai-agents.md)，学习如何在Agent中集成RAG技术。
 
 ## 💡 思考练习
 
@@ -378,4 +373,8 @@ interface RAGOptimization {
 
 ---
 
-**继续深入学习RAG技术，构建智能的知识问答系统！** 🚀
+**关键要点**: 
+- RAG通过结合检索和生成，解决了LLM的知识局限性问题
+- 向量数据库是RAG系统的核心，能实现语义级别的文档检索
+- 文档分块策略直接影响RAG系统的检索质量和答案准确性
+- 可溯源性是RAG相比传统 LLM的重要优势

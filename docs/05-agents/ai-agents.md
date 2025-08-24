@@ -293,7 +293,7 @@ interface AgentApplications {
 
 ### 1. 单Agent执行流程
 
-```mermaid
+```
 graph TD
     A[用户输入目标] --> B[目标解析]
     B --> C[任务规划]
@@ -308,7 +308,7 @@ graph TD
 
 ### 2. 多Agent协作流程
 
-```mermaid
+```
 graph TD
     A[复杂任务输入] --> B[任务分解]
     B --> C[Agent分工]
@@ -322,7 +322,7 @@ graph TD
 
 ### 1. 工具定义
 
-```python
+```
 from typing import Dict, Any, List
 from pydantic import BaseModel
 
@@ -358,7 +358,7 @@ class CalculatorTool(ToolDefinition):
 
 ### 2. 前端工具集成
 
-```typescript
+```
 // 前端Agent工具管理
 interface ToolManager {
   tools: Map<string, Tool>;
@@ -394,7 +394,7 @@ class FrontendAgentToolkit {
 
 ### 1. 用户界面设计
 
-```typescript
+```
 interface AgentChatInterface {
   userInput: string;              // 用户目标输入
   agentThinking: string;          // Agent思考过程
@@ -414,7 +414,7 @@ interface AgentStep {
 
 ### 2. 实时交互体验
 
-```typescript
+```
 const AgentChatComponent = () => {
   const [agentState, setAgentState] = useState<AgentState>('idle');
   const [executionSteps, setExecutionSteps] = useState<AgentStep[]>([]);
@@ -468,7 +468,7 @@ const AgentChatComponent = () => {
 
 ### 1. 软件开发助手
 
-```typescript
+```
 interface CodeAgentCapabilities {
   // 需求分析
   requirementAnalysis: {
@@ -495,7 +495,7 @@ interface CodeAgentCapabilities {
 
 ### 2. 数据分析助手
 
-```typescript
+```
 interface DataAgentWorkflow {
   dataCollection: '从多个源收集数据';
   dataProcessing: '清洗和转换数据格式';
@@ -507,7 +507,7 @@ interface DataAgentWorkflow {
 
 ### 3. 内容创作助手
 
-```typescript
+```
 interface ContentAgentPipeline {
   research: '搜索相关资料和最新信息';
   outline: '生成内容大纲和结构';
@@ -521,7 +521,7 @@ interface ContentAgentPipeline {
 
 ### 1. Agent开发框架选择
 
-```typescript
+```
 // 轻量级Agent方案 - 适合简单任务
 const simpleAgent = {
   framework: "LangChain + OpenAI Functions",
@@ -541,7 +541,7 @@ const enterpriseAgent = {
 
 ### 2. 前端Agent集成模式
 
-```typescript
+```
 interface AgentIntegrationPatterns {
   // 嵌入式Agent - 在现有应用中添加Agent功能
   embedded: {
@@ -588,12 +588,7 @@ interface AgentIntegrationPatterns {
 4. **工具集成**：学会设计和实现Agent的工具调用能力
 5. **前端应用**：从前端开发角度理解Agent应用设计
 
-## 🚀 下一步学习
-
-- **第5.2章**: [工具调用和Function Calling实战](./02-function-calling.md)
-- **第5.3章**: [多Agent协作系统设计](./03-multi-agent.md)
-- **第5.4章**: [Agent开发框架对比](./04-agent-frameworks.md)
-- **第5.5章**: [Agent实战项目开发](./05-agent-practice.md)
+**下一步**: 学习[第六章：MCP协议](../06-mcp/mcp-protocol.md)，学习模型上下文协议在Agent中的应用。
 
 ## 💡 思考练习
 
@@ -603,4 +598,8 @@ interface AgentIntegrationPatterns {
 
 ---
 
-**开始构建智能的AI Agent系统，让AI不仅能思考，更能行动！** 🤖
+**关键要点**: 
+- Agent具备感知、推理、行动和学习的能力，是AI自主性的重要体现
+- 工具调用能力让Agent突破了纯文本生成的限制，能执行实际任务
+- ReAct模式（推理+行动）是目前最主流的Agent设计模式
+- Agent在复杂任务分解和多步骤执行方面具有显著优势

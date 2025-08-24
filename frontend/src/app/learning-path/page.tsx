@@ -288,7 +288,7 @@ export default function LearningPathPage() {
       {/* 学习路径 */}
       <section className="py-16">
         <div className="max-w-7xl mx-auto px-4">
-          <div className="space-y-16">
+          <div className="space-y-12">
             {learningPath.map((stage, stageIndex) => (
               <div key={stage.id} className="relative">
                 {/* 阶段标题 */}
